@@ -40,7 +40,14 @@ const HomeBlocksScreen = () => {
       {/* 2. Блок для перехода на страницу Form */}
       <Link href="./kycFilledForm" asChild>
         <TouchableOpacity style={styles.block}>
-          <Text style={styles.blockText}>Форма для заполнения</Text>
+          <Text style={styles.blockText}>Форма для заполнения ID</Text>
+        </TouchableOpacity>
+      </Link>
+
+      {/* 2. Блок для перехода на страницу PersonalInformationForm */}
+      <Link href="./personalInformationForm" asChild>
+        <TouchableOpacity style={styles.block}>
+          <Text style={styles.blockText}>Персональная форма</Text>
         </TouchableOpacity>
       </Link>
 

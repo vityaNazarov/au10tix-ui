@@ -78,7 +78,7 @@ const KycFilledForm = () => {
     firstName: "Oleh",
     lastName: "Covalets",
     dateOfBirth: "APR 09, 1994",
-    address: "1 VIRTUAL DRIVE 76102-4562 KYIV UKRAINE",
+    address: "1 VIRTUAL DRIVE 76102-4562 UKRAINE KYIV",
     "e-mail": "aug@qwe.com",
     phone: "000-000-0777",
   });
@@ -223,7 +223,7 @@ const KycFilledForm = () => {
                     <MapPin
                       size={20}
                       color="#2D3436"
-                      style={[styles.inputIcon, { bottom: 25 }]}
+                      style={styles.inputIcon}
                     />
                   )}
                 </View>
@@ -349,7 +349,6 @@ const styles = StyleSheet.create({
   inputIcon: {
     position: "absolute",
     right: 0,
-    bottom: 12,
   },
   inputWithIcon: {
     paddingRight: 35,

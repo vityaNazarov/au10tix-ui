@@ -51,6 +51,13 @@ const HomeBlocksScreen = () => {
         </TouchableOpacity>
       </Link>
 
+      {/* 2. Блок для перехода на страницу AboutYourId */}
+      <Link href="./aboutYourId" asChild>
+        <TouchableOpacity style={styles.block}>
+          <Text style={styles.blockText}>Тип документа</Text>
+        </TouchableOpacity>
+      </Link>
+
       <View>
         {/* <Link href="../components/modal/ModalWindow" asChild> */}
         <TouchableOpacity

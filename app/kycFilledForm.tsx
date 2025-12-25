@@ -1,6 +1,7 @@
-import { AntDesign } from "@expo/vector-icons";
-import { router } from "expo-router";
-import { Calendar, MapPin, ShieldCheck } from "lucide-react-native";
+import Footer from "@/components/footer/Footer";
+import FooterAnimatedBorder from "@/components/footer/FooterAnimatedBorder";
+import Header from "@/components/header/Header";
+import { Calendar, MapPin } from "lucide-react-native";
 import React, { useEffect, useRef, useState } from "react";
 import {
   Alert,
@@ -13,7 +14,6 @@ import {
   StyleSheet,
   Text,
   TextInput,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -73,13 +73,12 @@ const KycFilledForm = () => {
   const borderOpacity = useRef(new Animated.Value(0)).current;
   const isAtBottomRef = useRef(false);
 
-  // --- STATE & REFS ---
   const [formData, setFormData] = useState({
-    firstName: "Oleh",
-    lastName: "Covalets",
+    firstName: "ALYSSA KENDRA",
+    lastName: "ZUMWALT",
     dateOfBirth: "APR 09, 1994",
-    address: "1 VIRTUAL DRIVE 76102-4562 UKRAINE KYIV",
-    "e-mail": "aug@qwe.com",
+    address: "1 DRIVE 76102-4562 FORT WORTH UKRAINE KYIV",
+    "e-mail": "AUG@QWE.COMs",
     phone: "000-000-0777",
   });
 
@@ -135,7 +134,6 @@ const KycFilledForm = () => {
     }
   };
 
-  // Початкова ініціалізація бордера при завантаженні контенту
   useEffect(() => {
     if (contentHeight > scrollViewHeight) {
       toggleBorder(true);
@@ -148,13 +146,9 @@ const KycFilledForm = () => {
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
-      <View style={styles.header}>
-        <View style={{ width: 24 }} />
-        <Text style={styles.logoText}>Logo</Text>
-        <TouchableOpacity onPress={() => router.back()}>
-          <AntDesign name="close" size={20} color="#C0C0C0" />
-        </TouchableOpacity>
-      </View>
+      <Header title="Check & fill your data">
+        Please make sure the data we collected from your document matches.
+      </Header>
 
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -168,11 +162,6 @@ const KycFilledForm = () => {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
-          <Text style={styles.title}>Check & fill your data</Text>
-          <Text style={styles.subtitle}>
-            Please make sure the data we collected from your document matches.
-          </Text>
-
           {Object.values(errors).some(Boolean) && (
             <Text style={styles.mainErrorText}>
               Some errors were found in the form. Please review and correct.
@@ -203,28 +192,20 @@ const KycFilledForm = () => {
                     value={(formData as any)[field]}
                     multiline={field === "address"}
                     onChangeText={(text) => {
-                      setFormData({ ...formData, [field]: text });
+                      setFormData({ ...formData, [field]: text.toUpperCase() });
 
-                      if (text.trim()) {
+                      if (text.toUpperCase().trim()) {
                         setErrors((prev) => ({ ...prev, [field]: false }));
                       }
                     }}
                   />
 
                   {field === "dateOfBirth" && (
-                    <Calendar
-                      size={20}
-                      color="#2D3436"
-                      style={styles.inputIcon}
-                    />
+                    <Calendar size={20} style={styles.inputIcon} />
                   )}
 
                   {field === "address" && (
-                    <MapPin
-                      size={20}
-                      color="#2D3436"
-                      style={styles.inputIcon}
-                    />
+                    <MapPin size={20} style={styles.inputIcon} />
                   )}
                 </View>
 
@@ -236,32 +217,9 @@ const KycFilledForm = () => {
           })}
         </ScrollView>
 
-        <View
-          style={[
-            styles.footer,
-            { paddingBottom: insets.bottom > 0 ? insets.bottom : 20 },
-          ]}
-        >
-          {/* Анімована лінія бордера */}
-          <Animated.View
-            style={[styles.animatedBorder, { opacity: borderOpacity }]}
-          />
-
-          <TouchableOpacity
-            style={styles.continueButton}
-            onPress={handleContinue}
-          >
-            <Text style={styles.continueButtonText}>Continue</Text>
-          </TouchableOpacity>
-
-          <View style={styles.poweredByContainer}>
-            <Text style={styles.poweredByText}>POWERED BY</Text>
-            <ShieldCheck size={14} color="#636E72" style={styles.poweredIcon} />
-            <Text style={[styles.poweredByText, styles.poweredByBold]}>
-              A U 1 0 T I X
-            </Text>
-          </View>
-        </View>
+        <Footer handleButton={handleContinue} title="Continue">
+          <FooterAnimatedBorder borderOpacity={borderOpacity} />
+        </Footer>
       </KeyboardAvoidingView>
     </View>
   );
@@ -272,78 +230,48 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#FFFFFF",
   },
-  header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-  },
-  logoText: {
-    color: "white",
-    fontSize: 18,
-    fontWeight: 500,
-    borderRadius: 20,
-    paddingVertical: 6,
-    paddingHorizontal: 16,
-    backgroundColor: "#b4b4b4",
-    letterSpacing: 3.5,
-    overflow: "hidden",
-  },
+
   scrollContent: {
     paddingHorizontal: 24,
-    paddingTop: 10,
   },
-  title: {
-    fontSize: 22,
-    fontWeight: "800",
-    color: "#091E42",
-    textAlign: "center",
-    marginBottom: 12,
-    marginTop: 10,
-  },
-  subtitle: {
-    fontSize: 15,
-    color: "#505F79",
-    textAlign: "center",
-    lineHeight: 22,
-    marginBottom: 20,
-  },
+
   mainErrorText: {
-    color: "#E74C3C",
+    color: "#F95D5C",
     fontWeight: "600",
     fontSize: 15,
-    marginBottom: 25,
+    marginBottom: 24,
   },
   inputContainer: {
     marginBottom: 24,
   },
   labelRow: {
     flexDirection: "row",
-    marginBottom: 8,
   },
   label: {
-    fontSize: 14,
-    color: "#636E72",
+    fontSize: 15,
+    fontWeight: "300",
+    letterSpacing: 0.35,
+    color: "#181244",
   },
   requiredStar: {
-    color: "#E74C3C",
-    marginLeft: 2,
+    color: "#F95D5C",
   },
   input: {
     borderBottomWidth: 1,
-    borderBottomColor: "#DFE6E9",
+    borderBottomColor: "#ACB5BD",
     fontSize: 16,
-    color: "#2D3436",
+    fontWeight: "300",
+    color: "#181244",
     paddingVertical: 8,
   },
   inputError: {
-    borderBottomColor: "#E74C3C",
+    borderBottomColor: "#F95D5C",
   },
   fieldErrorText: {
-    color: "#E74C3C",
-    fontSize: 12,
-    marginTop: 6,
+    color: "#F95D5C",
+    fontSize: 13,
+    fontWeight: "300",
+    letterSpacing: 0.35,
   },
   iconInputWrapper: {
     position: "relative",
@@ -352,69 +280,10 @@ const styles = StyleSheet.create({
   inputIcon: {
     position: "absolute",
     right: 0,
+    color: "#181244",
   },
   inputWithIcon: {
     paddingRight: 35,
-  },
-  footer: {
-    paddingHorizontal: 24,
-    paddingTop: 20,
-    backgroundColor: "#FFFFFF",
-    position: "relative",
-  },
-  animatedBorder: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    height: 1,
-    borderTopWidth: 5,
-    borderTopColor: "#ffffffff",
-    shadowColor: "#000000ff",
-    shadowOffset: {
-      width: 0,
-      height: -4,
-    },
-    shadowOpacity: 0.4,
-    shadowRadius: 2.5,
-    elevation: 0,
-  },
-  continueButton: {
-    backgroundColor: "#5D9CEC",
-    paddingVertical: 16,
-    paddingHorizontal: 24,
-    borderRadius: 30,
-    alignItems: "center",
-    alignSelf: "center",
-    marginBottom: 40,
-    shadowColor: "#5D9CEC",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 5,
-  },
-  continueButtonText: {
-    color: "#FFFFFF",
-    fontSize: 18,
-    fontWeight: "600",
-  },
-  poweredByContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    opacity: 0.6,
-  },
-  poweredByText: {
-    fontSize: 10,
-    color: "#2D3436",
-    letterSpacing: 1.5,
-  },
-  poweredByBold: {
-    fontWeight: "bold",
-    marginLeft: 4,
-  },
-  poweredIcon: {
-    marginHorizontal: 4,
   },
 });
 

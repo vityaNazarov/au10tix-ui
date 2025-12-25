@@ -1,7 +1,8 @@
-import { AntDesign } from "@expo/vector-icons";
-import { router } from "expo-router";
+import Footer from "@/components/footer/Footer";
+import Header from "@/components/header/Header";
 import React, { useEffect, useRef, useState } from "react";
 import {
+  Alert,
   Animated,
   KeyboardAvoidingView,
   Platform,
@@ -9,7 +10,6 @@ import {
   StyleSheet,
   Text,
   TextInput,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -114,13 +114,7 @@ const PersonalInformationForm = () => {
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
-      <View style={styles.header}>
-        <View style={{ width: 24 }} />
-        <Text style={styles.logoText}>Logo</Text>
-        <TouchableOpacity onPress={() => router.back()}>
-          <AntDesign name="close" size={20} color="#C0C0C0" />
-        </TouchableOpacity>
-      </View>
+      <Header title="Personal Information" />
 
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -130,7 +124,7 @@ const PersonalInformationForm = () => {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
-          <Text style={styles.sectionTitle}>Personal Information</Text>
+          {/* <Text style={styles.sectionTitle}>Personal Information</Text> */}
 
           <View style={styles.row}>
             <DynamicOutlinedInput
@@ -196,7 +190,7 @@ const PersonalInformationForm = () => {
           </View>
         </ScrollView>
 
-        <View style={[styles.footer, { paddingBottom: insets.bottom + 10 }]}>
+        {/* <View style={[styles.footer, { paddingBottom: insets.bottom + 10 }]}>
           <TouchableOpacity
             disabled={!isFormValid}
             activeOpacity={0.7}
@@ -214,7 +208,16 @@ const PersonalInformationForm = () => {
               Save
             </Text>
           </TouchableOpacity>
-        </View>
+        </View> */}
+        <Footer
+          handleButton={() =>
+            Alert.alert("Success", "Form submitted successfully!")
+          }
+          title="Save"
+          disabled={!isFormValid}
+        >
+          {/* <FooterAnimatedBorder borderOpacity={borderOpacity} /> */}
+        </Footer>
       </KeyboardAvoidingView>
     </View>
   );

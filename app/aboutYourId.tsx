@@ -1,7 +1,9 @@
+import Footer from "@/components/footer/Footer";
+import Header from "@/components/header/Header";
 import { AntDesign, Entypo, Ionicons } from "@expo/vector-icons";
-import { router } from "expo-router";
 import React, { useState } from "react";
 import {
+  Alert,
   FlatList,
   Modal,
   StyleSheet,
@@ -98,19 +100,22 @@ const AboutYourId = () => {
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
-      <View style={styles.header}>
+      <Header title="About your ID...">
+        Please fill the type of ID you are using and the country it was issued
+      </Header>
+      {/* <View style={styles.header}>
         <View style={{ width: 24 }} />
         <Text style={styles.logoText}>Logo</Text>
         <TouchableOpacity onPress={() => router.back()}>
           <AntDesign name="close" size={20} color="#C0C0C0" />
         </TouchableOpacity>
-      </View>
+      </View> */}
 
       <View style={styles.content}>
-        <Text style={styles.title}>About your ID...</Text>
+        {/* <Text style={styles.title}>About your ID...</Text>
         <Text style={styles.subtitle}>
           Please fill the type of ID you are using and the country it was issued
-        </Text>
+        </Text> */}
 
         <View style={styles.form}>
           {/* Issuing Country Selector */}
@@ -207,7 +212,7 @@ const AboutYourId = () => {
         </View>
       </Modal>
 
-      <View style={[styles.footer, { paddingBottom: insets.bottom + 20 }]}>
+      {/* <View style={[styles.footer, { paddingBottom: insets.bottom + 20 }]}>
         <TouchableOpacity
           style={[
             styles.continueButton,
@@ -225,7 +230,16 @@ const AboutYourId = () => {
             <Text style={styles.poweredBrand}>A U 1 0 T I X</Text>
           </View>
         </View>
-      </View>
+      </View> */}
+      <Footer
+        handleButton={() =>
+          Alert.alert("Success", "Form submitted successfully!")
+        }
+        title="Save"
+        disabled={!selectedID || !selectedCountry}
+      >
+        {/* <FooterAnimatedBorder borderOpacity={borderOpacity} /> */}
+      </Footer>
     </View>
   );
 };

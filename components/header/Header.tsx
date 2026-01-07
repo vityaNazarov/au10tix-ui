@@ -21,10 +21,14 @@ const Header = ({ title, children }: IHeaderProps) => {
         </TouchableOpacity>
       </View>
 
-      <View style={styles.headerTitleContainer}>
-        <Text style={styles.title}>{title} </Text>
-        {children && <Text style={styles.subtitle}>{children}</Text>}
-      </View>
+      {title ? (
+        <View style={styles.headerTitleContainer}>
+          <Text style={styles.title}>{title} </Text>
+          {children && <Text style={styles.subtitle}>{children}</Text>}
+        </View>
+      ) : (
+        <View style={styles.emptyView}></View>
+      )}
     </View>
   );
 };
@@ -51,6 +55,9 @@ const styles = StyleSheet.create({
   },
   headerContainer: {
     gap: 24,
+  },
+  emptyView: {
+    // height: 10,
   },
   headerTitleContainer: {
     gap: 6,

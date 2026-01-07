@@ -124,8 +124,6 @@ const PersonalInformationForm = () => {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
-          {/* <Text style={styles.sectionTitle}>Personal Information</Text> */}
-
           <View style={styles.row}>
             <DynamicOutlinedInput
               label="First Name"
@@ -133,7 +131,7 @@ const PersonalInformationForm = () => {
               required
               value={form.firstName}
               onChangeText={(v: string) => updateField("firstName", v)}
-              style={{ flex: 1, marginRight: 8 }}
+              style={{ flex: 1 }}
             />
             <DynamicOutlinedInput
               label="Last Name"
@@ -141,7 +139,7 @@ const PersonalInformationForm = () => {
               required
               value={form.lastName}
               onChangeText={(v: string) => updateField("lastName", v)}
-              style={{ flex: 1, marginLeft: 8 }}
+              style={{ flex: 1 }}
             />
           </View>
 
@@ -160,14 +158,14 @@ const PersonalInformationForm = () => {
               placeholder="City"
               value={form.city}
               onChangeText={(v: string) => updateField("city", v)}
-              style={{ flex: 1, marginRight: 8 }}
+              style={{ flex: 1 }}
             />
             <DynamicOutlinedInput
               label="State"
               placeholder="State"
               value={form.state}
               onChangeText={(v: string) => updateField("state", v)}
-              style={{ flex: 1, marginLeft: 8 }}
+              style={{ flex: 1 }}
             />
           </View>
 
@@ -177,7 +175,7 @@ const PersonalInformationForm = () => {
               placeholder="Zip Code"
               value={form.zipCode}
               onChangeText={(v: string) => updateField("zipCode", v)}
-              style={{ flex: 1, marginRight: 8 }}
+              style={{ flex: 1 }}
             />
             <DynamicOutlinedInput
               label="Country"
@@ -185,39 +183,18 @@ const PersonalInformationForm = () => {
               required
               value={form.country}
               onChangeText={(v: string) => updateField("country", v)}
-              style={{ flex: 1, marginLeft: 8 }}
+              style={{ flex: 1 }}
             />
           </View>
         </ScrollView>
 
-        {/* <View style={[styles.footer, { paddingBottom: insets.bottom + 10 }]}>
-          <TouchableOpacity
-            disabled={!isFormValid}
-            activeOpacity={0.7}
-            style={[
-              styles.saveButton,
-              { backgroundColor: isFormValid ? "#5D9CEC" : "#F0F2F5" },
-            ]}
-          >
-            <Text
-              style={[
-                styles.saveButtonText,
-                { color: isFormValid ? "#FFFFFF" : "#B2BEC3" },
-              ]}
-            >
-              Save
-            </Text>
-          </TouchableOpacity>
-        </View> */}
         <Footer
           handleButton={() =>
             Alert.alert("Success", "Form submitted successfully!")
           }
           title="Save"
           disabled={!isFormValid}
-        >
-          {/* <FooterAnimatedBorder borderOpacity={borderOpacity} /> */}
-        </Footer>
+        />
       </KeyboardAvoidingView>
     </View>
   );
@@ -250,7 +227,7 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   scrollContent: {
-    paddingHorizontal: 24,
+    paddingHorizontal: 22,
     paddingTop: 10,
   },
   sectionTitle: {
@@ -262,11 +239,12 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginBottom: 25,
+    gap: 20,
+    marginBottom: 20,
   },
   fullWidthInput: {
     width: "100%",
-    marginBottom: 25,
+    marginBottom: 20,
   },
   inputWrapper: {
     height: 56,

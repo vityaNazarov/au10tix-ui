@@ -232,7 +232,7 @@ const styles = StyleSheet.create({
   },
 
   scrollContent: {
-    paddingHorizontal: 24,
+    paddingHorizontal: 22,
   },
 
   mainErrorText: {

@@ -58,8 +58,21 @@ const HomeBlocksScreen = () => {
         </TouchableOpacity>
       </Link>
 
+      {/* 2. Блок для перехода на страницу ResultsPage */}
+      <Link href="./resultsPage" asChild>
+        <TouchableOpacity style={styles.block}>
+          <Text style={styles.blockText}>Результаты</Text>
+        </TouchableOpacity>
+      </Link>
+
+      {/* 2. Блок для перехода на страницу ResultsFullPage */}
+      <Link href="./resultsFullPage" asChild>
+        <TouchableOpacity style={styles.block}>
+          <Text style={styles.blockText}>Результаты Full</Text>
+        </TouchableOpacity>
+      </Link>
+
       <View>
-        {/* <Link href="../components/modal/ModalWindow" asChild> */}
         <TouchableOpacity
           style={styles.block}
           onPress={() => setIsModalVisible(true)}
@@ -78,7 +91,6 @@ const HomeBlocksScreen = () => {
           // imageSource={...} // Не забудьте додати сюди імпорт зображення
         />
       </View>
-      {/* </Link> */}
     </View>
   );
 };

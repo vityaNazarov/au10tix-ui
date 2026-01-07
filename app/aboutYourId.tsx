@@ -103,20 +103,8 @@ const AboutYourId = () => {
       <Header title="About your ID...">
         Please fill the type of ID you are using and the country it was issued
       </Header>
-      {/* <View style={styles.header}>
-        <View style={{ width: 24 }} />
-        <Text style={styles.logoText}>Logo</Text>
-        <TouchableOpacity onPress={() => router.back()}>
-          <AntDesign name="close" size={20} color="#C0C0C0" />
-        </TouchableOpacity>
-      </View> */}
 
       <View style={styles.content}>
-        {/* <Text style={styles.title}>About your ID...</Text>
-        <Text style={styles.subtitle}>
-          Please fill the type of ID you are using and the country it was issued
-        </Text> */}
-
         <View style={styles.form}>
           {/* Issuing Country Selector */}
           <View style={styles.selectorContainer}>
@@ -200,46 +188,16 @@ const AboutYourId = () => {
               contentContainerStyle={{ paddingBottom: 40 }}
             />
           </View>
-
-          <View style={styles.footer}>
-            {/* <TouchableOpacity
-              style={styles.continueButton}
-              onPress={closeModal}
-            >
-              <Text style={styles.continueButtonText}>Cancel</Text>
-            </TouchableOpacity> */}
-          </View>
         </View>
       </Modal>
 
-      {/* <View style={[styles.footer, { paddingBottom: insets.bottom + 20 }]}>
-        <TouchableOpacity
-          style={[
-            styles.continueButton,
-            (!selectedID || !selectedCountry) && { backgroundColor: "#E2E8F0" },
-          ]}
-          disabled={!selectedID || !selectedCountry}
-          activeOpacity={0.8}
-        >
-          <Text style={styles.continueButtonText}>Continue</Text>
-        </TouchableOpacity>
-
-        <View style={styles.poweredByContainer}>
-          <Text style={styles.poweredByText}>POWERED BY</Text>
-          <View style={styles.poweredLogoPlaceholder}>
-            <Text style={styles.poweredBrand}>A U 1 0 T I X</Text>
-          </View>
-        </View>
-      </View> */}
       <Footer
         handleButton={() =>
           Alert.alert("Success", "Form submitted successfully!")
         }
-        title="Save"
+        title="Continue"
         disabled={!selectedID || !selectedCountry}
-      >
-        {/* <FooterAnimatedBorder borderOpacity={borderOpacity} /> */}
-      </Footer>
+      />
     </View>
   );
 };
@@ -266,8 +224,8 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    paddingHorizontal: 30,
-    paddingTop: 26,
+    paddingHorizontal: 22,
+    justifyContent: "center",
   },
   title: {
     fontSize: 18,
@@ -292,8 +250,8 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   label: {
-    fontSize: 14,
-    fontWeight: "600",
+    fontSize: 15,
+    fontWeight: "400",
     color: "#181244",
     marginBottom: 10,
     letterSpacing: 0.5,
@@ -307,8 +265,8 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   selectorValue: {
-    fontSize: 16,
-    fontWeight: "300",
+    fontSize: 15,
+    fontWeight: "200",
     letterSpacing: 0.5,
     color: "#64707A",
   },

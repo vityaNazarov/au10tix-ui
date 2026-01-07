@@ -3,7 +3,7 @@ import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 interface IFooterProps {
-  handleButton: () => void;
+  handleButton?: () => void;
   children?: React.ReactNode;
   title?: string;
   disabled?: boolean;
@@ -25,26 +25,26 @@ const Footer = ({
       ]}
     >
       {children}
-
-      <TouchableOpacity
-        style={[
-          styles.continueButton,
-          disabled && styles.continueButtonDisabled,
-        ]}
-        onPress={handleButton}
-        disabled={disabled}
-        activeOpacity={disabled ? 1 : 0.7}
-      >
-        <Text
+      {handleButton && title && (
+        <TouchableOpacity
           style={[
-            styles.continueButtonText,
-            disabled && styles.continueButtonTextDisabled,
+            styles.continueButton,
+            disabled && styles.continueButtonDisabled,
           ]}
+          onPress={handleButton}
+          disabled={disabled}
+          activeOpacity={disabled ? 1 : 0.7}
         >
-          {title}
-        </Text>
-      </TouchableOpacity>
-
+          <Text
+            style={[
+              styles.continueButtonText,
+              disabled && styles.continueButtonTextDisabled,
+            ]}
+          >
+            {title}
+          </Text>
+        </TouchableOpacity>
+      )}
       <View style={styles.poweredByContainer}>
         <Image
           source={require("../../assets/images/footer-logo.png")}

@@ -1,13 +1,16 @@
 import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import React from "react";
 import {
   Image,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
-  View,
+  TouchableOpacity,
+  View
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { WebView } from "react-native-webview";
 
 const userData = {
   name: "Alina Anchipolovsky",
@@ -16,11 +19,10 @@ const userData = {
   expiryOn: "Feb 20, 2027",
   gender: "Female",
   country: "Israel",
-  photo: "https://i.pravatar.cc/300?img=32",
+  photo: require("../assets/images/full-inf-face.png"),
   idDocument: {
-    front:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_x_qY8p0_p9D1_8Vq9vN8Nq8Nq8Nq8Nq8Nq8",
-    back: "https://www.idsshow.com/wp-content/uploads/2018/11/Texas-DL-back.jpg", // Приклад зворотної сторони
+    front: require("../assets/images/full-inf-front.png"),
+    back: require("../assets/images/full-inf-back.png"),
   },
   riskRemarks: [
     { label: "Failed placeholder", status: "failed" },
@@ -42,12 +44,12 @@ const userData = {
     ],
   },
   metaData: {
-    coordinates: "Lat: 41.6768, Lng: -86.2048",
-    creationTime: "Sep 15, 2022 16:05:01",
+    coordinates: "Lat: 40.7128,\nLng: -74.0060",
+    creationTime: "Sep 15, 2022\n16:05:01",
     model: "Front Camera",
     software: "Au10tix WebSDK",
     mapImage:
-      "https://maps.googleapis.com/maps/api/staticmap?center=41.6768,-86.2048&zoom=13&size=600x300&maptype=roadmap&markers=color:red%7C41.6768,-86.2048&key=YOUR_API_KEY",
+      "https://maps.wikimedia.org/img/osm-intl,13,40.7128,-74.0060,600x300.png",
   },
   ageVerification: {
     calculated: 33,
@@ -84,9 +86,16 @@ const TestItem = ({ label, passed }: ITestItem) => (
 );
 
 const ResultsDetails = () => {
+  const insets = useSafeAreaInsets();
+  const headerHeight = insets.top + 12 + 12 + 40; // paddingTop + paddingBottom + button height
+
   return (
-    <SafeAreaView style={styles.container}>
-      <ScrollView showsVerticalScrollIndicator={false}>
+    <View style={styles.container}>
+      <ScrollView 
+        showsVerticalScrollIndicator={false} 
+        style={styles.scrollView}
+        contentContainerStyle={{ paddingTop: headerHeight }}
+      >
         {/* Section: ID Verification */}
         <View style={styles.sectionHeader}>
           <Ionicons name="checkmark-circle" size={22} color="#4CAF50" />
@@ -96,13 +105,13 @@ const ResultsDetails = () => {
         <View style={styles.contentPadding}>
           <Text style={styles.subHeading}>Front</Text>
           <Image
-            source={{ uri: userData.idDocument.front }}
+            source={require("../assets/images/full-inf-front.png")}
             style={styles.docImage}
           />
 
           <Text style={styles.subHeading}>Back</Text>
           <Image
-            source={{ uri: userData.idDocument.back }}
+            source={require("../assets/images/full-inf-back.png")}
             style={styles.docImage}
           />
 
@@ -144,10 +153,28 @@ const ResultsDetails = () => {
 
           {/* Meta Data */}
           <Text style={styles.groupTitle}>Meta Data</Text>
-          <Image
-            source={{ uri: userData.metaData.mapImage }}
-            style={styles.mapImage}
-          />
+          <View style={styles.mapContainer}>
+            <WebView
+              source={{
+                html: `
+                  <!DOCTYPE html>
+                  <html>
+                    <head>
+                      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                      <style>
+                        body { margin: 0; padding: 0; }
+                        iframe { width: 100%; height: 100%; border: 0; }
+                      </style>
+                    </head>
+                    <body>
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2487.5133321076223!2d-0.7919349228098962!3d51.4303659717959!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4876873285bce561%3A0x3fa3eb0da9cd7a3e!2sDavid%20Cliff%20Estate%20Agents%20Binfield!5e0!4v1768835303824!5m2!1sru!2sua" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>                    </body>
+                  </html>
+                `,
+              }}
+              style={styles.mapImage}
+              scrollEnabled={false}
+            />
+          </View>
           <DetailsRow
             label="Coordinates"
             value={userData.metaData.coordinates}
@@ -171,11 +198,11 @@ const ResultsDetails = () => {
           <View style={styles.ageComparison}>
             <View>
               <Text style={styles.subHeadingSmall}>Selfie</Text>
-              <Image source={{ uri: userData.photo }} style={styles.ageThumb} />
+              <Image source={userData.photo} style={styles.ageThumb} />
             </View>
             <View style={{ marginLeft: 15 }}>
               <Text style={styles.subHeadingSmall}>ID Photo</Text>
-              <Image source={{ uri: userData.photo }} style={styles.ageThumb} />
+              <Image source={userData.idDocument.front} style={styles.ageThumbId} />
             </View>
           </View>
 
@@ -195,17 +222,102 @@ const ResultsDetails = () => {
           </View>
         </View>
       </ScrollView>
-    </SafeAreaView>
+      
+      {/* Header */}
+      <View style={[styles.header, { paddingTop: insets.top + 12 }]}>
+        <View style={styles.headerLeft}>
+          <TouchableOpacity style={styles.headerButton}>
+            <Ionicons onPress={() => router.back()} name="arrow-back" size={24} color="#1A1A4B" />
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.headerCloseButton}>
+            <Ionicons name="close" size={18} color="#FFFFFF" />
+          </TouchableOpacity>
+        </View>
+
+        <View style={styles.headerTitleContainer}>
+          <Text style={styles.headerTitle}>Results Details</Text>
+        </View>
+
+        <View style={styles.headerRight}>
+          <TouchableOpacity style={styles.headerButton}>
+            <Ionicons name="download-outline" size={24} color="#1A1A4B" />
+          </TouchableOpacity>
+        </View>
+      </View>
+    </View>
+
   );
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#FFF" },
-  contentPadding: { paddingHorizontal: 20, paddingBottom: 40 },
+  container: {
+    flex: 1,
+    backgroundColor: "#FFF",
+  },
+  scrollView: {
+    flex: 1,
+  },
+  header: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 16,
+    paddingBottom: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: "#E5E5E5",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
+    elevation: 3,
+    backgroundColor: "#FFF",
+  },
+  headerLeft: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    // flex: 1,
+  },
+  headerRight: {
+    flex: 1,
+    alignItems: "flex-end",
+  },
+  headerButton: {
+    width: 40,
+    height: 40,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  headerCloseButton: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: "#F44336",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  headerTitleContainer: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  headerTitle: {
+    fontSize: 18,
+    fontWeight: "600",
+    color: "#1A1A4B",
+    // textAlign: "center",
+  },
+  contentPadding: {
+    paddingHorizontal: 20,
+    paddingBottom: 40
+  },
   sectionHeader: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#F8F9FD",
+    // backgroundColor: "#F8F9FD",
     padding: 15,
     marginTop: 10,
   },
@@ -237,8 +349,8 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   docImage: {
-    width: "100%",
-    height: 200,
+    width: 261,
+    height: 164,
     borderRadius: 12,
     resizeMode: "cover",
     marginBottom: 10,
@@ -247,18 +359,41 @@ const styles = StyleSheet.create({
   remarkText: { fontSize: 14, color: "#333", marginLeft: 8 },
   detailsRow: {
     flexDirection: "row",
-    justifyContent: "space-between",
     paddingVertical: 12,
     borderBottomWidth: 1,
     borderBottomColor: "#F0F0F5",
+    flexWrap: "wrap",
   },
-  detailsLabel: { fontSize: 14, color: "#666" },
-  detailsValue: { fontSize: 14, color: "#1A1A4B", fontWeight: "500" },
+  detailsLabel: { 
+    fontSize: 14, 
+    color: "#666",
+    width: 120,
+    textAlign: "left",
+    marginRight: 80,
+    flexShrink: 0,
+  },
+  detailsValue: { 
+    fontSize: 14, 
+    color: "#1A1A4B", 
+    fontWeight: "500",
+    flex: 1,
+    flexShrink: 1,
+    minWidth: 0,
+    textAlign: "left",
+  },
   testItem: { flexDirection: "row", alignItems: "center", paddingVertical: 4 },
   testLabel: { fontSize: 14, color: "#333", marginLeft: 10 },
-  mapImage: { width: "100%", height: 150, borderRadius: 10, marginBottom: 15 },
+  mapContainer: {
+    width: 261,
+    height: 164,
+    borderRadius: 10,
+    marginBottom: 15,
+    overflow: "hidden",
+  },
+  mapImage: { width: "100%", height: 150 },
   ageComparison: { flexDirection: "row", marginTop: 10 },
-  ageThumb: { width: 100, height: 100, borderRadius: 10 },
+  ageThumb: { width: 82, height: 107, borderRadius: 9 },
+  ageThumbId: { width: 170, height: 107, borderRadius: 9 },
   ageStats: { marginTop: 15 },
   ageText: { fontSize: 15, color: "#1A1A4B", marginBottom: 5 },
   ageBold: { fontWeight: "800" },
